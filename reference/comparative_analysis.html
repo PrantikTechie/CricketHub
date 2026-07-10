@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Comparative Analysis | Velocity Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#171f33",
+                    "on-secondary-fixed": "#001a42",
+                    "surface-container-lowest": "#060e20",
+                    "primary-fixed-dim": "#4ae176",
+                    "on-secondary": "#002e6a",
+                    "on-secondary-fixed-variant": "#004395",
+                    "background": "#0b1326",
+                    "surface-bright": "#31394d",
+                    "secondary-fixed": "#d8e2ff",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "error": "#ffb4ab",
+                    "on-primary-fixed-variant": "#005321",
+                    "on-primary": "#003915",
+                    "primary": "#4be277",
+                    "on-secondary-container": "#e6ecff",
+                    "on-tertiary": "#472a00",
+                    "on-surface-variant": "#bccbb9",
+                    "surface-container-high": "#222a3d",
+                    "surface-container-highest": "#2d3449",
+                    "surface-variant": "#2d3449",
+                    "secondary-container": "#0566d9",
+                    "error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "tertiary-fixed": "#ffddb8",
+                    "outline": "#869585",
+                    "tertiary-container": "#ef9900",
+                    "tertiary": "#ffba61",
+                    "on-tertiary-fixed": "#2a1700",
+                    "surface-dim": "#0b1326",
+                    "inverse-surface": "#dae2fd",
+                    "on-background": "#dae2fd",
+                    "primary-container": "#22c55e",
+                    "primary-fixed": "#6bff8f",
+                    "on-primary-fixed": "#002109",
+                    "surface-container-low": "#131b2e",
+                    "inverse-on-surface": "#283044",
+                    "on-tertiary-container": "#5c3800",
+                    "secondary": "#adc6ff",
+                    "inverse-primary": "#006e2f",
+                    "on-surface": "#dae2fd",
+                    "on-error": "#690005",
+                    "on-primary-container": "#004b1e",
+                    "surface": "#0b1326",
+                    "outline-variant": "#3d4a3d",
+                    "on-error-container": "#ffdad6",
+                    "surface-tint": "#4ae176"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "sm": "8px",
+                    "margin-safe": "32px",
+                    "xl": "40px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "data-lg": ["JetBrains Mono"],
+                    "title-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "label-sm": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                    "title-md": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(23, 31, 51, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 20px rgba(75, 226, 119, 0.1);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b1326;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #171f33;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4be277;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(75,226,119,0.05)]">
+<div class="flex justify-between items-center px-lg py-md w-full max-w-[1600px] mx-auto">
+<div class="flex items-center gap-md">
+<span class="font-headline-lg text-headline-lg font-extrabold text-primary">Velocity Analytics</span>
+</div>
+<nav class="hidden md:flex gap-lg">
+<a class="font-title-md text-title-md text-on-surface-variant hover:text-primary transition-colors active:scale-95 duration-200" href="#">Dashboard</a>
+<a class="font-title-md text-title-md text-on-surface-variant hover:text-primary transition-colors active:scale-95 duration-200" href="#">Archive</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">settings</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-white/10 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a sports data analyst, wearing a minimalist black polo shirt, against a dark, tech-inspired background with subtle green and blue neon highlights. The lighting is dramatic and moody, reflecting a high-end corporate and technical atmosphere consistent with Velocity Analytics' brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1aRytt_BWJJ0yunYt0aWsR3buIokylcDSupdvtzHDZVMttNv7Z11cTqNOTgAN3jG5P11b2drLrIAMALr-v08QfbCgU05Z5KZizO7RHfNnvrvx3GoZ_C5yN5XKWmejas1tSGCGjbRfry29-EKseheo4bWpABqvCxaTiqp6AsPlGtC0hMUDrKILkbZSq3TI43d9mTErVlsjwY-H08lxVSlLHMaUe2iqocnq_b4pFuyGWycqx9raEey3TPi4QC1_Pz1D6P648kec_g"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-[72px]">
+<!-- SideNavBar -->
+<aside class="fixed left-0 h-full w-64 bg-surface-container/60 backdrop-blur-xl border-r border-white/10 shadow-md hidden md:flex flex-col gap-md py-lg">
+<div class="px-lg mb-lg">
+<h2 class="font-headline-lg text-headline-lg font-bold text-primary">Cricket Hub</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-70">Velocity Analytics</p>
+</div>
+<nav class="flex flex-col">
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-white/5 transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-title-md text-title-md">Summary</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-white/5 transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-title-md text-title-md">Players</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-primary font-bold border-r-4 border-primary bg-primary/5 transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">compare_arrows</span>
+<span class="font-title-md text-title-md">Comparative</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 p-lg max-w-[1600px] mx-auto w-full">
+<!-- Header Section -->
+<div class="mb-xl flex flex-col md:flex-row justify-between items-start md:items-end gap-md">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Performance Layer</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mt-xs">Comparative Analysis</h1>
+<p class="text-on-surface-variant max-w-2xl mt-xs">Contrasting real-time match progression against historical venue benchmarks and seasonal averages.</p>
+</div>
+<div class="flex gap-sm">
+<div class="glass-panel px-md py-sm rounded-lg flex items-center gap-sm">
+<span class="w-3 h-3 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm">LIVE MATCH DATA</span>
+</div>
+<div class="glass-panel px-md py-sm rounded-lg flex items-center gap-sm">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm">HISTORICAL AVG</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Win Probability Shift Graph (Large Column) -->
+<div class="lg:col-span-8 glass-panel rounded-xl p-lg flex flex-col gap-lg">
+<div class="flex justify-between items-center">
+<h3 class="font-title-md text-title-md text-on-surface">Win Probability Shift</h3>
+<div class="flex gap-md">
+<button class="font-label-sm text-label-sm text-primary hover:underline">10 Over View</button>
+<button class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface">Match Full</button>
+</div>
+</div>
+<!-- Probability Visualization Canvas -->
+<div class="relative h-64 w-full bg-surface-container-lowest/50 rounded-lg border border-white/5 overflow-hidden">
+<!-- Simulated Chart Grid -->
+<div class="absolute inset-0 grid grid-cols-6 grid-rows-4 pointer-events-none">
+<div class="border-r border-b border-white/5"></div>
+<div class="border-r border-b border-white/5"></div>
+<div class="border-r border-b border-white/5"></div>
+<div class="border-r border-b border-white/5"></div>
+<div class="border-r border-b border-white/5"></div>
+<div class="border-b border-white/5"></div>
+</div>
+<!-- Probability Line SVG -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<path d="M0,50 Q10,20 20,60 T40,40 T60,10 T80,80 T100,30" fill="none" stroke="#4be277" stroke-width="2"></path>
+<path d="M0,50 Q10,40 20,55 T40,50 T60,65 T80,45 T100,55" fill="none" stroke="#adc6ff" stroke-dasharray="4" stroke-width="2"></path>
+<!-- Gradient Area -->
+<lineargradient id="probGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#4be277" stop-opacity="0.1"></stop>
+<stop offset="100%" stop-color="#4be277" stop-opacity="0"></stop>
+</lineargradient>
+<path d="M0,50 Q10,20 20,60 T40,40 T60,10 T80,80 T100,30 V100 H0 Z" fill="url(#probGrad)"></path>
+</svg>
+<!-- Highlight Marker -->
+<div class="absolute left-1/2 top-1/4 -translate-x-1/2 -translate-y-1/2 group cursor-pointer">
+<div class="w-4 h-4 bg-primary rounded-full border-4 border-background shadow-lg shadow-primary/40"></div>
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 glass-panel p-md rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
+<p class="font-label-sm text-label-sm">LIVE: 74% Win Prob</p>
+<p class="font-label-sm text-label-sm text-primary">+12% vs Hist. Avg</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-md">
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Current RR</p>
+<p class="font-data-lg text-data-lg text-primary">8.42</p>
+</div>
+<div class="text-center border-x border-white/10">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Projected</p>
+<p class="font-data-lg text-data-lg text-on-surface">348</p>
+</div>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Target</p>
+<p class="font-data-lg text-data-lg text-secondary">312</p>
+</div>
+</div>
+</div>
+<!-- Head-to-Head Comparisons (Side Column) -->
+<div class="lg:col-span-4 glass-panel rounded-xl p-lg flex flex-col gap-lg">
+<h3 class="font-title-md text-title-md text-on-surface">Key Metrics vs Benchmark</h3>
+<div class="space-y-lg">
+<!-- Powerplay Control -->
+<div class="space-y-sm">
+<div class="flex justify-between font-label-sm text-label-sm uppercase">
+<span>Powerplay Control</span>
+<span class="text-primary">82%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden flex">
+<div class="h-full bg-primary" style="width: 82%"></div>
+</div>
+<div class="h-1 w-full bg-transparent flex">
+<div class="h-full bg-secondary/40" style="width: 65%"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-60">Venue Historic: 65%</p>
+</div>
+<!-- Boundary Frequency -->
+<div class="space-y-sm">
+<div class="flex justify-between font-label-sm text-label-sm uppercase">
+<span>Boundary Freq (Balls)</span>
+<span class="text-primary">4.2</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden flex">
+<div class="h-full bg-primary" style="width: 90%"></div>
+</div>
+<div class="h-1 w-full bg-transparent flex">
+<div class="h-full bg-secondary/40" style="width: 55%"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-60">Venue Historic: 5.8</p>
+</div>
+<!-- Spin Impact -->
+<div class="space-y-sm">
+<div class="flex justify-between font-label-sm text-label-sm uppercase">
+<span>Spin Impact Score</span>
+<span class="text-error">12.4</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden flex">
+<div class="h-full bg-error" style="width: 40%"></div>
+</div>
+<div class="h-1 w-full bg-transparent flex">
+<div class="h-full bg-secondary/40" style="width: 78%"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-60">Venue Historic: 21.2</p>
+</div>
+</div>
+<div class="mt-auto pt-lg border-t border-white/5">
+<div class="flex items-center gap-md p-md bg-primary/5 rounded-lg border border-primary/20">
+<span class="material-symbols-outlined text-primary">insights</span>
+<p class="font-label-sm text-label-sm text-on-surface">The current batting side is outperforming venue benchmarks by <span class="text-primary font-bold">18.5%</span> in aggressive shot execution.</p>
+</div>
+</div>
+</div>
+<!-- Tournament Average Line Charts (Multi-column Split) -->
+<div class="lg:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Scoring Progress -->
+<div class="glass-panel rounded-xl p-lg">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-title-md text-title-md text-on-surface">Scoring Momentum</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tournament Avg: 5.1/over</span>
+</div>
+<div class="flex items-end gap-sm h-32">
+<!-- Bars simulating over-by-over -->
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[40%] relative group">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm h-[60%] transition-all group-hover:h-[80%]"></div>
+</div>
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[30%] relative group">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm h-[40%] transition-all group-hover:h-[60%]"></div>
+</div>
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[60%] relative group">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm h-[90%] transition-all group-hover:h-[100%]"></div>
+</div>
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[20%] relative group">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm h-[30%] transition-all group-hover:h-[50%]"></div>
+</div>
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[80%] relative group">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm h-[70%] transition-all group-hover:h-[90%]"></div>
+</div>
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[45%] relative group">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm h-[50%] transition-all group-hover:h-[70%]"></div>
+</div>
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[90%] relative group">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm h-[85%] transition-all group-hover:h-[95%]"></div>
+</div>
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[50%] relative group">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm h-[40%] transition-all group-hover:h-[60%]"></div>
+</div>
+</div>
+<div class="mt-md flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Over 1</span>
+<span>Over 10</span>
+<span>Over 20</span>
+<span>Over 30</span>
+</div>
+</div>
+<!-- Dot Ball Percentage -->
+<div class="glass-panel rounded-xl p-lg">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-title-md text-title-md text-on-surface">Dot Ball Pressure</h3>
+<span class="font-label-sm text-label-sm text-secondary">Target: < 30%</span>
+</div>
+<div class="relative h-32 w-full flex items-center justify-center">
+<svg class="w-full h-full" viewbox="0 0 400 100">
+<path d="M0,80 C50,70 100,90 150,40 S250,20 300,50 S350,80 400,10" fill="none" stroke="#adc6ff" stroke-width="3"></path>
+<path d="M0,80 C50,70 100,90 150,40 S250,20 300,50 S350,80 400,10" fill="none" stroke="#adc6ff" stroke-opacity="0.1" stroke-width="12"></path>
+<circle cx="150" cy="40" fill="#4be277" r="4"></circle>
+<text class="font-label-sm text-[10px]" fill="#4be277" x="160" y="35">CURRENT: 24%</text>
+</svg>
+</div>
+<div class="mt-md flex justify-around">
+<div class="flex items-center gap-sm">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Historical Trend</span>
+</div>
+<div class="flex items-center gap-sm">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Match Peak</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Match Snapshot Comparison -->
+<section class="mt-xl grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Current Innings -->
+<div class="glass-panel rounded-xl overflow-hidden group hover:border-primary/30 transition-all">
+<div class="h-32 relative">
+<img class="w-full h-full object-cover" data-alt="A high-action photograph of a cricket stadium during a night match, captured from a low angle. The stadium is filled with a sea of fans, and the floodlights create a brilliant, high-contrast spectacle with beams of light cutting through the slight evening haze. The dominant colors are the deep emerald of the pitch and the bright white of the stadium lights, embodying the elite and technical vibe of Velocity Analytics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgvIiNBCefp0aMOBc5ezb1_XUxydMkJCr_-PlgiHLR7_I-7FXbWkXnkg5BURnJ71Bi7s7NxPY4aiGzrNYi1446PoNhyHNulke8Entw0cSoBN56UsDqM7Yhc35Yzr3OCA8mmf11cD9B92NDlw7v3h908zE3DpmxbbnaQaVjJ_0qALt4jE2JNTIUSgf7NRqx3mKiaKynONa5t-CMG2Kkq8DaFxgqRf5F1hyqCXsBWvtdKcPbK0D-gLTYi6HEEqK_NCzAfwi3UqhZmw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+<div class="absolute bottom-md left-lg">
+<h4 class="font-title-md text-title-md text-on-surface">Current Innings</h4>
+<p class="font-label-sm text-label-sm text-primary uppercase">Sydney Sixers</p>
+</div>
+</div>
+<div class="p-lg grid grid-cols-2 gap-lg">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Total Score</p>
+<p class="font-data-lg text-data-lg text-primary">184/3 <span class="text-sm font-normal opacity-60">(18.2)</span></p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Run Rate</p>
+<p class="font-data-lg text-data-lg text-on-surface">10.04</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Last 5 Overs</p>
+<p class="font-data-lg text-data-lg text-on-surface">62/1</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Partnership</p>
+<p class="font-data-lg text-data-lg text-on-surface">45 <span class="text-sm font-normal opacity-60">(24)</span></p>
+</div>
+</div>
+</div>
+<!-- Historical Venue Average -->
+<div class="glass-panel rounded-xl overflow-hidden group hover:border-secondary/30 transition-all opacity-80 hover:opacity-100">
+<div class="h-32 relative">
+<img class="w-full h-full object-cover grayscale" data-alt="A sophisticated black-and-white architectural shot of a cricket stadium's empty grandstand, emphasizing the geometric patterns of the seating and the vast, silent field. The image has a grainy, archival feel, punctuated by subtle Stadium Blue neon overlays to represent data history. This artistic piece highlights the heritage and historical benchmarks used in Velocity Analytics' data modeling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLCaUBXFuGqUqIu1L3yjFQ4qxBPyUKvmzKjTn4Sd3CRHz5zpHO4C2iMlWy4uhq6Ny79l8oq8VHvQpvM35v2-T4B6-IsFwaNnYmWOoww7vBo2k3d0zeimkApdqzZFgs1iJZMIKcR6ypKNYv8iK3qLzV1zx98hBmRZ7AqnZLS5pktDLLD4hFzpCjb8SMVl8TuaF_mKQUA1ZUFT65VKDlC-CCRO0_4ug2MHicaBusDPMNjR9KdBxQ7dcP1kOq_5Xyox7168zcTZl4OQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+<div class="absolute bottom-md left-lg">
+<h4 class="font-title-md text-title-md text-on-surface">Venue History</h4>
+<p class="font-label-sm text-label-sm text-secondary uppercase">SCG Benchmarks</p>
+</div>
+</div>
+<div class="p-lg grid grid-cols-2 gap-lg">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Avg 1st Innings</p>
+<p class="font-data-lg text-data-lg text-secondary">162/6 <span class="text-sm font-normal opacity-60">(20.0)</span></p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Avg Run Rate</p>
+<p class="font-data-lg text-data-lg text-on-surface">8.10</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Winning Score</p>
+<p class="font-data-lg text-data-lg text-on-surface">174+</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Wkts / 10 Overs</p>
+<p class="font-data-lg text-data-lg text-on-surface">3.4</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full mt-auto bg-surface-container-lowest border-t border-white/10 shadow-[flat_no_shadows]">
+<div class="flex flex-col md:flex-row justify-between items-center px-lg py-lg w-full max-w-[1600px] mx-auto">
+<div class="flex flex-col md:flex-row items-center gap-md">
+<span class="font-title-md text-title-md text-on-surface">Velocity Analytics</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-80">© 2024 Velocity Analytics. Data sourced from Cricbuzz.</p>
+</div>
+<nav class="flex gap-lg mt-md md:mt-0">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-all" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-all" href="#">Support</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-all" href="#">Privacy</a>
+</nav>
+</div>
+</footer>
+<script>
+        // Micro-interactions for glass panels
+        document.querySelectorAll('.glass-panel').forEach(panel => {
+            panel.addEventListener('mousemove', (e) => {
+                const rect = panel.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                panel.style.setProperty('--mouse-x', `${x}px`);
+                panel.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // Simple animation for numbers (data simulation)
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = (progress * (end - start) + start).toFixed(2);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Trigger animation on load
+        window.addEventListener('DOMContentLoaded', () => {
+            // Animate primary run rate as an example
+            const rrElement = document.querySelector('.text-primary.font-data-lg');
+            if(rrElement && rrElement.innerText.includes('.')) {
+                const target = parseFloat(rrElement.innerText);
+                animateValue(rrElement, 0, target, 1500);
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Match Archive | Velocity Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(23, 31, 51, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card:hover {
+            box-shadow: 0 0 20px rgba(75, 226, 119, 0.05);
+            border-color: rgba(75, 226, 119, 0.3);
+        }
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(75, 226, 119, 0.2);
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#171f33",
+                      "on-secondary-fixed": "#001a42",
+                      "surface-container-lowest": "#060e20",
+                      "primary-fixed-dim": "#4ae176",
+                      "on-secondary": "#002e6a",
+                      "on-secondary-fixed-variant": "#004395",
+                      "background": "#0b1326",
+                      "surface-bright": "#31394d",
+                      "secondary-fixed": "#d8e2ff",
+                      "secondary-fixed-dim": "#adc6ff",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "error": "#ffb4ab",
+                      "on-primary-fixed-variant": "#005321",
+                      "on-primary": "#003915",
+                      "primary": "#4be277",
+                      "on-secondary-container": "#e6ecff",
+                      "on-tertiary": "#472a00",
+                      "on-surface-variant": "#bccbb9",
+                      "surface-container-high": "#222a3d",
+                      "surface-container-highest": "#2d3449",
+                      "surface-variant": "#2d3449",
+                      "secondary-container": "#0566d9",
+                      "error-container": "#93000a",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "tertiary-fixed": "#ffddb8",
+                      "outline": "#869585",
+                      "tertiary-container": "#ef9900",
+                      "tertiary": "#ffba61",
+                      "on-tertiary-fixed": "#2a1700",
+                      "surface-dim": "#0b1326",
+                      "inverse-surface": "#dae2fd",
+                      "on-background": "#dae2fd",
+                      "primary-container": "#22c55e",
+                      "primary-fixed": "#6bff8f",
+                      "on-primary-fixed": "#002109",
+                      "surface-container-low": "#131b2e",
+                      "inverse-on-surface": "#283044",
+                      "on-tertiary-container": "#5c3800",
+                      "secondary": "#adc6ff",
+                      "inverse-primary": "#006e2f",
+                      "on-surface": "#dae2fd",
+                      "on-error": "#690005",
+                      "on-primary-container": "#004b1e",
+                      "surface": "#0b1326",
+                      "outline-variant": "#3d4a3d",
+                      "on-error-container": "#ffdad6",
+                      "surface-tint": "#4ae176"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "4px",
+                      "sm": "8px",
+                      "margin-safe": "32px",
+                      "xl": "40px",
+                      "md": "16px",
+                      "lg": "24px",
+                      "xs": "4px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Hanken Grotesk"],
+                      "display-lg": ["Hanken Grotesk"],
+                      "data-lg": ["JetBrains Mono"],
+                      "title-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Hanken Grotesk"],
+                      "label-sm": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                      "title-md": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="custom-scrollbar">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(75,226,119,0.05)]">
+<div class="flex justify-between items-center px-lg py-md w-full max-w-[1600px] mx-auto">
+<div class="font-headline-lg text-headline-lg font-extrabold text-primary">Velocity Analytics</div>
+<nav class="hidden md:flex items-center gap-lg">
+<a class="text-on-surface-variant font-title-md text-title-md hover:text-primary transition-colors active:scale-95 duration-200" href="#">Dashboard</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-title-md text-title-md hover:text-primary transition-colors active:scale-95 duration-200" href="#">Archive</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors active:scale-95 duration-200">settings</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a sports analyst in a modern office, wearing a sleek black polo shirt. The lighting is soft and cinematic with a cool blue and green ambient glow in the background. The aesthetic is high-tech corporate and clean, with a shallow depth of field focusing on the person's friendly yet expert expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVXd5t5vQHi8aLD_BSlsaXc95w8gO5HijaZh4bNgMP8HQ78LKCDoDBfuiRlssO2w3CXvxvEGjvPk9rsNlCUQAdAE-2RWKUWrx2OBcn3cjQz3h6YnmAceO2Ue8O7u9GYP5TOm9eZFpFQwFsLPFBB0n7CPbKLtZfk9nss5Etq9YwF_bbJiGEfJuqLMWntiPKWFXggQs8MDFV76qs4NepVFY1VFuiE4iqbyqtqYx5Wb_yXmUmOuFEa_L3dQhB4hUVqcf3yXuJcBsESA"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Hidden on small screens) -->
+<aside class="fixed left-0 top-[72px] h-[calc(100vh-72px)] w-64 bg-surface-container/60 backdrop-blur-xl border-r border-white/10 shadow-md flex flex-col gap-md py-lg hidden lg:flex">
+<div class="px-lg mb-md">
+<div class="font-title-md text-title-md font-bold text-primary">Cricket Hub</div>
+<div class="text-on-surface-variant text-label-sm font-label-sm opacity-60">Velocity Analytics</div>
+</div>
+<nav class="flex flex-col">
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-white/5 transition-all active:translate-x-1 duration-200 font-title-md text-title-md" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Summary</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-white/5 transition-all active:translate-x-1 duration-200 font-title-md text-title-md" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Players</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-primary font-bold border-r-4 border-primary bg-primary/5 transition-all active:translate-x-1 duration-200 font-title-md text-title-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">compare_arrows</span>
+<span>Comparative</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 mt-[72px] lg:ml-64 p-lg max-w-[1600px]">
+<!-- Header & Search -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-lg mb-xl">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Match Archive</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-sm">Browse and filter historical match data visualizations.</p>
+</div>
+<div class="w-full md:w-auto flex flex-col sm:flex-row gap-md">
+<div class="relative flex-1 sm:w-80">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-b border-white/10 text-on-surface pl-10 pr-md py-sm focus:border-primary focus:ring-0 transition-all font-body-md text-body-md placeholder:text-on-surface-variant/40" placeholder="Search by team or tournament..." type="text"/>
+</div>
+<button class="flex items-center justify-center gap-sm px-lg py-sm bg-surface-container-high border border-white/10 text-on-surface rounded-lg hover:bg-surface-bright transition-all active:scale-95">
+<span class="material-symbols-outlined">filter_list</span>
+<span class="font-title-md text-title-md">Filters</span>
+</button>
+</div>
+</div>
+<!-- Filter Chips -->
+<div class="flex flex-wrap gap-md mb-xl">
+<span class="px-md py-unit bg-primary/20 text-primary border border-primary/30 rounded-full font-label-sm text-label-sm flex items-center gap-xs">
+                All Formats <span class="material-symbols-outlined text-[14px]">close</span>
+</span>
+<span class="px-md py-unit bg-surface-container border border-white/10 text-on-surface-variant rounded-full font-label-sm text-label-sm hover:border-primary/40 cursor-pointer">
+                IPL 2024
+            </span>
+<span class="px-md py-unit bg-surface-container border border-white/10 text-on-surface-variant rounded-full font-label-sm text-label-sm hover:border-primary/40 cursor-pointer">
+                World Cup
+            </span>
+<span class="px-md py-unit bg-surface-container border border-white/10 text-on-surface-variant rounded-full font-label-sm text-label-sm hover:border-primary/40 cursor-pointer">
+                T20
+            </span>
+</div>
+<!-- Bento Grid of Archive Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-lg">
+<!-- Match Card 1 -->
+<div class="glass-card rounded-xl overflow-hidden flex flex-col transition-all group">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A wide panoramic shot of a crowded cricket stadium at night under brilliant floodlights. The field is lush green, and the atmosphere is electric with a slight haze in the air. The colors are dominated by deep night blues and vibrant emerald greens with neon highlights. Cinematic sports photography style with high contrast and sharp details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAH8Du7sNdO1zn7Z7cam6E762oCBcXXas7qAvNQMMGwHJwxa7pP7xj_kEFrqskiwxi2AmboANezgNd1zAS1Xki4ek40eXXay5YAeRuLP2Kt4fbf5jZjbfU80vGsmpHn9Da1zTLPZs6ZVyL60_xx92lrvBoe2ipM6KkMjCgZzaFgaTl8OzyWTuG8tgWyfC2xExBpaQt9pKxQcdfXM9Z_NYO4Oypi48XWPLu3ntWE-6w2GsEm03-0BchcvLyqr9LTgbnQKQdFYtcljw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+<div class="absolute bottom-md left-md">
+<span class="bg-primary text-on-primary-fixed px-sm py-unit font-label-sm text-label-sm rounded uppercase">Final</span>
+</div>
+</div>
+<div class="p-lg flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-md">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">IPL 2024 • 26 May</p>
+<h3 class="font-title-md text-title-md text-on-surface mt-xs">KKR vs SRH</h3>
+</div>
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<div class="flex justify-between items-center py-md border-y border-white/5 mb-md">
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant">KKR</p>
+<p class="font-data-lg text-data-lg text-primary">114/2</p>
+<p class="text-[10px] text-on-surface-variant font-label-sm">10.3 OVERS</p>
+</div>
+<div class="h-8 w-px bg-white/10"></div>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant">SRH</p>
+<p class="font-data-lg text-data-lg text-on-surface">113/10</p>
+<p class="text-[10px] text-on-surface-variant font-label-sm">18.3 OVERS</p>
+</div>
+</div>
+<div class="mt-auto">
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-lg">KKR won by 8 wickets</p>
+<button class="w-full py-sm bg-primary text-on-primary font-bold rounded hover:opacity-90 transition-all flex justify-center items-center gap-sm">
+                            View Deep Analysis
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Match Card 2 -->
+<div class="glass-card rounded-xl overflow-hidden flex flex-col transition-all group">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Close up action shot of a cricket ball hitting the wickets with bails flying in the air, captured in ultra-slow motion. The background is a blurred stadium at dusk with warm orange and cool teal tones. The lighting is dramatic, highlighting the dust particles and the texture of the red leather ball. Modern technical sports aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzLQcQEmjiMG5R9BHDLw1Kl9xTqVUPmZWL6Q-n3vcfnFKZ5qhh_-Z1VpJAlVDiGLCn340AS_byiCoGCXKdTqhyi7g4oxMfaO_JZiojuxe8IWEv1aspY-ep8umV-N5BbrZbBwBYI0muMQphSeF0_AP38TRxVyQepIKHwLpUp5wXw54cxcYIl9Z12od2EKAQ40nTTYakWKFaAnUX-7DE1iAcuKCw0y_VzJSTT4TtXxc43ntYp629aX6EwoW9NHR3LpsmMfzr2zjDVQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+<div class="absolute bottom-md left-md">
+<span class="bg-surface-container-highest text-on-surface px-sm py-unit font-label-sm text-label-sm rounded uppercase border border-white/10">Qualifier 2</span>
+</div>
+</div>
+<div class="p-lg flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-md">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">IPL 2024 • 24 May</p>
+<h3 class="font-title-md text-title-md text-on-surface mt-xs">SRH vs RR</h3>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">analytics</span>
+</div>
+<div class="flex justify-between items-center py-md border-y border-white/5 mb-md">
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant">SRH</p>
+<p class="font-data-lg text-data-lg text-primary">175/9</p>
+<p class="text-[10px] text-on-surface-variant font-label-sm">20.0 OVERS</p>
+</div>
+<div class="h-8 w-px bg-white/10"></div>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant">RR</p>
+<p class="font-data-lg text-data-lg text-on-surface">139/7</p>
+<p class="text-[10px] text-on-surface-variant font-label-sm">20.0 OVERS</p>
+</div>
+</div>
+<div class="mt-auto">
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-lg">SRH won by 36 runs</p>
+<button class="w-full py-sm border border-primary text-primary font-bold rounded hover:bg-primary/10 transition-all flex justify-center items-center gap-sm">
+                            View Deep Analysis
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Match Card 3 -->
+<div class="glass-card rounded-xl overflow-hidden flex flex-col transition-all group">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Abstract digital visualization of cricket performance metrics, showing glowing lines and data nodes connecting across a dark 3D pitch layout. The style is futuristic and technical, using neon green and cyan accents. High-quality motion graphics aesthetic, representing advanced analytics and speed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAxtqj6JoiWJBpK6IjlWXJb6kAlSZzHcdmKBjCdEFO3odLim6WUP307qJKZ4oixL9f5yK6_YYL5-0o37ZxjIBywoxABg0pux0T3J_kBpazbDC-W2CK8L3240j1I_AqAzZxjKlzBLODGtU7HGOOjkLVi_GBVrprcLWrQ4YNK3GQFYL4l6hFGs2SEC_ti7F5CAorjYOMYWfdSQaTPPkyA2QNuExOhDru1GzkV_9_0eGgskpTnqxE1Pjc_y8ytWqHcJeuSdW93QuZpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+<div class="absolute bottom-md left-md">
+<span class="bg-surface-container-highest text-on-surface px-sm py-unit font-label-sm text-label-sm rounded uppercase border border-white/10">Eliminator</span>
+</div>
+</div>
+<div class="p-lg flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-md">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">IPL 2024 • 22 May</p>
+<h3 class="font-title-md text-title-md text-on-surface mt-xs">RCB vs RR</h3>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">analytics</span>
+</div>
+<div class="flex justify-between items-center py-md border-y border-white/5 mb-md">
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant">RCB</p>
+<p class="font-data-lg text-data-lg text-on-surface">172/8</p>
+<p class="text-[10px] text-on-surface-variant font-label-sm">20.0 OVERS</p>
+</div>
+<div class="h-8 w-px bg-white/10"></div>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant">RR</p>
+<p class="font-data-lg text-data-lg text-primary">174/6</p>
+<p class="text-[10px] text-on-surface-variant font-label-sm">19.0 OVERS</p>
+</div>
+</div>
+<div class="mt-auto">
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-lg">RR won by 4 wickets</p>
+<button class="w-full py-sm border border-primary text-primary font-bold rounded hover:bg-primary/10 transition-all flex justify-center items-center gap-sm">
+                            View Deep Analysis
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Match Card 4 -->
+<div class="glass-card rounded-xl overflow-hidden flex flex-col transition-all group">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Top-down view of a pristine cricket pitch during a day-night match, with long shadows cast by the players. The turf is perfectly manicured with visible mowing patterns. The lighting is a blend of natural twilight and artificial stadium light. The color palette is rich and saturated, focusing on textures of the grass and clay." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuEeIocnGlt8P9Xe_EkYj-XPWNpmvFlr46fe264aJvWJFDCBkwITHQYejjqgHbU5_SRkAKc8qVUehtAt1R2XnEaX-KmJhkBoWnK-5EUvjV8sIPng7udhDd6DNwKdEcrgR7_xRiWdxdmE5HRbbbhp2P8Yifm5J2Y1SJ1sfpzfBJgEC3aOsVwL4icTVLwxmzQ0tDu07OcEDdbZDSo00bWFK3v4vSCBVxcXCzpLNc7XGls9I-_dPnLfWNGVQK0c6IxkcGy4TqVLGJMg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+<div class="absolute bottom-md left-md">
+<span class="bg-surface-container-highest text-on-surface px-sm py-unit font-label-sm text-label-sm rounded uppercase border border-white/10">Match 70</span>
+</div>
+</div>
+<div class="p-lg flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-md">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">IPL 2024 • 19 May</p>
+<h3 class="font-title-md text-title-md text-on-surface mt-xs">RR vs KKR</h3>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">analytics</span>
+</div>
+<div class="flex items-center justify-center py-lg border-y border-white/5 mb-md">
+<p class="font-data-lg text-data-lg text-on-surface-variant">Match Abandoned</p>
+</div>
+<div class="mt-auto">
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-lg">Rain interference</p>
+<button class="w-full py-sm border border-white/10 text-on-surface-variant font-bold rounded hover:bg-white/5 transition-all flex justify-center items-center gap-sm">
+                            Historical Context
+                            <span class="material-symbols-outlined text-[18px]">info</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Match Card 5 -->
+<div class="glass-card rounded-xl overflow-hidden flex flex-col transition-all group">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A cinematic capture of a cricket player celebrating a wicket, arms outstretched, under intense stadium lights. Particles of sweat and water are frozen in the air. The image has a heavy stylistic treatment with deep blacks and vibrant neon green lighting. High-end editorial sports photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0UIJ5vPYgR5Zzv41c8OMYSIqS_d6VccbFQqJkV-AvkTQwOL5oUDF0LT1t6Y3WoXdg7hV728VSCojjhkIMgcLV8DY3kM0adajaCp7PBAnREGxw8McQMP_XnJtbH0-UmI0v5MyTBqsb2dv0lInhWTk7fB47B-ChodrGp_hoLJPZR0QzMJZ5G0F5I5EwVSzcYwY5j2fz0z3KJLagAko-OiYGWlJPsu9hFjxFi3xmCYHnUQwQ_OD8oXTI0eK_Sv-OfASP43EJpxTFvg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+<div class="absolute bottom-md left-md">
+<span class="bg-surface-container-highest text-on-surface px-sm py-unit font-label-sm text-label-sm rounded uppercase border border-white/10">Match 69</span>
+</div>
+</div>
+<div class="p-lg flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-md">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">IPL 2024 • 19 May</p>
+<h3 class="font-title-md text-title-md text-on-surface mt-xs">SRH vs PBKS</h3>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">analytics</span>
+</div>
+<div class="flex justify-between items-center py-md border-y border-white/5 mb-md">
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant">SRH</p>
+<p class="font-data-lg text-data-lg text-primary">215/6</p>
+<p class="text-[10px] text-on-surface-variant font-label-sm">19.1 OVERS</p>
+</div>
+<div class="h-8 w-px bg-white/10"></div>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant">PBKS</p>
+<p class="font-data-lg text-data-lg text-on-surface">214/5</p>
+<p class="text-[10px] text-on-surface-variant font-label-sm">20.0 OVERS</p>
+</div>
+</div>
+<div class="mt-auto">
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-lg">SRH won by 4 wickets</p>
+<button class="w-full py-sm border border-primary text-primary font-bold rounded hover:bg-primary/10 transition-all flex justify-center items-center gap-sm">
+                            View Deep Analysis
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Empty State / Add New CTA -->
+<div class="glass-card rounded-xl border-dashed border-primary/30 flex flex-col items-center justify-center p-xl group cursor-pointer hover:bg-primary/5 transition-all">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-[32px]">add</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Analyze New Match</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-center mt-sm">Input raw match data or provide a video feed for AI analysis.</p>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-xl flex justify-center items-center gap-md">
+<button class="p-sm glass-card rounded flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="flex gap-sm">
+<button class="w-10 h-10 rounded bg-primary text-on-primary font-bold">1</button>
+<button class="w-10 h-10 rounded glass-card text-on-surface hover:border-primary/50 transition-all">2</button>
+<button class="w-10 h-10 rounded glass-card text-on-surface hover:border-primary/50 transition-all">3</button>
+<span class="text-on-surface-variant flex items-end px-unit pb-sm">...</span>
+<button class="w-10 h-10 rounded glass-card text-on-surface hover:border-primary/50 transition-all">12</button>
+</div>
+<button class="p-sm glass-card rounded flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-white/10 mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center px-lg py-lg w-full max-w-[1600px] mx-auto gap-lg">
+<div class="flex flex-col items-center md:items-start">
+<div class="font-title-md text-title-md text-on-surface font-bold">Velocity Analytics</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-80 mt-unit">© 2024 Velocity Analytics. Data sourced from Cricbuzz.</p>
+</div>
+<div class="flex gap-xl">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-all opacity-80 hover:opacity-100" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-all opacity-80 hover:opacity-100" href="#">Support</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-all opacity-80 hover:opacity-100" href="#">Privacy</a>
+</div>
+</div>
+</footer>
+<!-- Mobile Bottom Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container/80 backdrop-blur-xl border-t border-white/10 px-lg py-sm flex justify-around items-center z-50">
+<button class="flex flex-col items-center gap-unit text-on-surface-variant">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-label-sm">Summary</span>
+</button>
+<button class="flex flex-col items-center gap-unit text-on-surface-variant">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-[10px] font-label-sm">Players</span>
+</button>
+<button class="flex flex-col items-center gap-unit text-primary font-bold">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">compare_arrows</span>
+<span class="text-[10px] font-label-sm">Archive</span>
+</button>
+<button class="flex flex-col items-center gap-unit text-on-surface-variant">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-label-sm">Settings</span>
+</button>
+</nav>
+<script>
+        // Simple micro-interaction for search focus
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.02]');
+            searchInput.parentElement.style.transition = 'all 0.3s ease';
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.02]');
+        });
+
+        // Horizontal scroll animation for filter chips on mobile
+        const filterContainer = document.querySelector('.flex-wrap');
+        filterContainer.addEventListener('wheel', (evt) => {
+            evt.preventDefault();
+            filterContainer.scrollLeft += evt.deltaY;
+        });
+    </script>
+</body></html>

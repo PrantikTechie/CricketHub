@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Player Spotlight | Velocity Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(23, 31, 51, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .radar-grid {
+            stroke: rgba(134, 149, 133, 0.3);
+            stroke-width: 1;
+            fill: none;
+        }
+        .radar-area {
+            fill: rgba(75, 226, 119, 0.2);
+            stroke: #4be277;
+            stroke-width: 2;
+        }
+        .neon-glow-primary {
+            box-shadow: 0 0 24px rgba(75, 226, 119, 0.15);
+        }
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#bccbb9",
+                        "on-primary": "#003915",
+                        "surface-variant": "#2d3449",
+                        "inverse-on-surface": "#283044",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-secondary-fixed-variant": "#004395",
+                        "on-primary-fixed-variant": "#005321",
+                        "on-secondary-fixed": "#001a42",
+                        "primary-container": "#22c55e",
+                        "on-surface": "#dae2fd",
+                        "inverse-primary": "#006e2f",
+                        "surface-bright": "#31394d",
+                        "secondary": "#adc6ff",
+                        "tertiary": "#ffba61",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-background": "#dae2fd",
+                        "tertiary-container": "#ef9900",
+                        "on-primary-fixed": "#002109",
+                        "outline-variant": "#3d4a3d",
+                        "on-primary-container": "#004b1e",
+                        "on-secondary-container": "#e6ecff",
+                        "surface-container": "#171f33",
+                        "surface-container-lowest": "#060e20",
+                        "primary-fixed-dim": "#4ae176",
+                        "surface-container-highest": "#2d3449",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "surface-tint": "#4ae176",
+                        "outline": "#869585",
+                        "tertiary-fixed": "#ffddb8",
+                        "surface-dim": "#0b1326",
+                        "primary-fixed": "#6bff8f",
+                        "primary": "#4be277",
+                        "on-error": "#690005",
+                        "on-tertiary": "#472a00",
+                        "error": "#ffb4ab",
+                        "on-tertiary-container": "#5c3800",
+                        "surface": "#0b1326",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary": "#002e6a",
+                        "secondary-fixed": "#d8e2ff",
+                        "background": "#0b1326",
+                        "inverse-surface": "#dae2fd",
+                        "secondary-container": "#0566d9",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#131b2e",
+                        "surface-container-high": "#222a3d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "margin-safe": "32px",
+                        "xl": "40px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "title-md": ["Inter"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "data-lg": ["JetBrains Mono"],
+                        "headline-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "title-md": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(75,226,119,0.05)]">
+<div class="flex justify-between items-center px-lg py-md w-full max-w-[1600px] mx-auto">
+<div class="flex-1">
+<div class="font-headline-lg text-[24px] lg:text-headline-lg font-extrabold text-primary tracking-tight">Velocity Analytics</div>
+</div>
+<nav class="flex-1 hidden md:flex justify-center gap-xl items-center">
+<a class="font-label-sm text-label-sm text-primary border-b-2 border-primary pb-1 transition-colors" href="#">Dashboard</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors pb-1" href="#">Archive</a>
+</nav>
+<div class="flex-1 flex justify-end items-center gap-md">
+<button class="active:scale-95 duration-200 text-on-surface-variant hover:text-primary flex items-center">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden md:flex fixed left-0 h-[calc(100vh-72px)] w-64 top-[72px] flex-col gap-md py-lg bg-surface-container/40 backdrop-blur-xl border-r border-white/10 z-40">
+<div class="px-lg mb-lg">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-bright ring-1 ring-white/10">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlYJiF8wYSQbvTbumo6_asm2ijFjFUB4WauPA2VNO2tZezyBnHBiuWgGCEjyYouvTYHFxDnElRXYA_gmebZjqQqq1b4ipgiMGJuK9344VOnuabI0gZ3UuwhCEC3CQAyCxX1YT0a25Oc23YJKZg77nH2gRCecf-wxzQ2QTRofUiwCtIFDThsmLweOtZmsQ9ISgtJ72HLb0-gQEqgSs0tuMJfxp2p6yQwlPYurK4aI7cuS1Xw9j3OHe9aveq6tY-CGHNS5Yf8ufv4Q"/>
+</div>
+<div>
+<div class="font-title-md text-sm text-primary font-bold">Cricket Hub</div>
+<div class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Pro Access</div>
+</div>
+</div>
+</div>
+<nav class="flex flex-col">
+<a class="flex items-center gap-md px-lg py-sm text-on-surface-variant hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">analytics</span>
+<span class="font-title-md text-body-md">Summary</span>
+</a>
+<a class="flex items-center gap-md px-lg py-sm text-primary font-bold border-r-4 border-primary bg-primary/5 transition-all" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-title-md text-body-md">Players</span>
+</a>
+<a class="flex items-center gap-md px-lg py-sm text-on-surface-variant hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">compare_arrows</span>
+<span class="font-title-md text-body-md">Comparative</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 mt-[72px] p-lg w-full max-w-[1600px] mx-auto">
+<!-- Hero Section: Man of the Match -->
+<section class="mb-xl">
+<div class="relative glass-card rounded-xl overflow-hidden min-h-[480px] flex flex-col md:flex-row items-stretch neon-glow-primary">
+<!-- Background Decoration -->
+<div class="absolute inset-0 z-0 opacity-10 bg-gradient-to-br from-primary/20 via-transparent to-secondary/10"></div>
+<!-- Player Portrait -->
+<div class="relative z-10 w-full md:w-5/12 h-full flex justify-center items-end bg-surface-container-low/30">
+<img alt="Virat Kohli Portrait" class="h-[400px] md:h-[500px] object-contain drop-shadow-[0_0_40px_rgba(75,226,119,0.3)] z-20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXB4HqyeROy5jlZCJ3Pmon5xHPOhJfpdek4MY5nHRIxInS7qZ2CkDOflyP0RJ7GcOsPsy8T7BkefzXwL5tnWyi6IBNclAxOG5LGAsKNy3IaiU1orINzXatYP8iODDwFoG1g8PMYhP1iyHVI0vDQfea2kLqKuLb3QOZcRxGzc9NLyS2gn0vzoa7LYaGVThBca8UAHsm7jGXjVHVzHIbiM219_8C_GTU9hZm2jx8G9Nr81j8fyIVPOu55nIsEXaTj9FTVQ7FZtm1Ew"/>
+</div>
+<!-- Player Details -->
+<div class="relative z-20 w-full md:w-7/12 p-xl flex flex-col justify-center">
+<div class="inline-block self-start px-md py-xs bg-primary text-on-primary font-label-sm text-[10px] rounded-full mb-md uppercase tracking-widest font-bold">
+                        Player of the Match
+                    </div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-xs">Virat Kohli</h1>
+<p class="font-title-md text-title-md text-primary mb-xl flex items-center gap-sm">
+<span class="font-bold">112* (94)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-white/20"></span>
+<span class="text-on-surface-variant">Strike Rate: <span class="text-white">119.14</span></span>
+</p>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-md mb-xl">
+<div class="p-md glass-card rounded-lg bg-white/5 border-white/5">
+<div class="font-label-sm text-[10px] text-on-surface-variant mb-xs uppercase tracking-wider">Boundaries</div>
+<div class="font-data-lg text-data-lg text-on-surface flex items-baseline gap-xs">
+                                12<span class="text-primary text-xs font-bold">x4</span>
+<span class="mx-1 text-white/10">|</span> 
+                                2<span class="text-secondary text-xs font-bold">x6</span>
+</div>
+</div>
+<div class="p-md glass-card rounded-lg bg-white/5 border-white/5">
+<div class="font-label-sm text-[10px] text-on-surface-variant mb-xs uppercase tracking-wider">Dot Ball %</div>
+<div class="font-data-lg text-data-lg text-on-surface">18.4<span class="text-sm font-normal ml-0.5">%</span></div>
+</div>
+<div class="p-md glass-card rounded-lg bg-white/5 border-white/5 ring-1 ring-primary/20">
+<div class="font-label-sm text-[10px] text-primary mb-xs uppercase tracking-wider">Impact Score</div>
+<div class="font-data-lg text-data-lg text-on-surface">9.2<span class="text-sm text-on-surface-variant font-normal">/10</span></div>
+</div>
+</div>
+<button class="self-start px-xl py-md bg-primary text-on-primary font-title-md text-title-md rounded-lg font-bold flex items-center gap-sm active:scale-95 transition-all shadow-lg shadow-primary/20 hover:shadow-primary/40">
+                        View Detailed Insights
+                        <span class="material-symbols-outlined">trending_up</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Top Performers Section: Bento Grid -->
+<section class="mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-lg">Match Analytics</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Batsman Card 1 -->
+<div class="glass-card rounded-xl p-lg flex flex-col gap-lg bg-surface-container-low/40">
+<div class="flex justify-between items-center">
+<div class="flex gap-md items-center">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-bright ring-2 ring-white/10">
+<img alt="S. Gill" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbmQRDBRExfuakLcj_yrs1mMtoPFtJvdNTosIfx9wliiuHZRwMabNQNYn07bnb00eOOHRXw_GxRNntIm8OQWhZ2N3qRP_YkUZXcaPanMzp1FzgdDAm9MjfWF35iMVwevfkGnVvcuUnTWyVQlGK1OnM7ZDqnwCtnWhxGZnXpX3UJhm5o3eR3257o0X2hu9Eynn7h7iT2fdPT8CgyVlhL4RKK2R-hzTf6o-q_WIhFImPWisog0iE5bO-Pd0vHDpzQBJaRDmN9Srxew"/>
+</div>
+<div>
+<div class="font-title-md text-on-surface font-bold">Shubman Gill</div>
+<div class="font-label-sm text-[10px] text-on-surface-variant uppercase">Top Order</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-data-lg text-2xl text-primary leading-tight">84</div>
+<div class="font-label-sm text-[10px] text-on-surface-variant">(62 balls)</div>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center py-md relative">
+<svg class="w-48 h-48" viewbox="0 0 100 100">
+<!-- Helper labels placed around SVG for symmetry -->
+<polygon class="radar-grid" points="50,15 85,50 50,85 15,50"></polygon>
+<circle class="radar-grid" cx="50" cy="50" r="35"></circle>
+<circle class="radar-grid" cx="50" cy="50" r="20"></circle>
+<polygon class="radar-area" points="50,22 80,50 50,78 30,50"></polygon>
+</svg>
+<span class="absolute top-0 font-label-sm text-[10px] text-on-surface-variant font-bold">STRIKE RATE</span>
+<span class="absolute bottom-0 font-label-sm text-[10px] text-on-surface-variant font-bold">CONSISTENCY</span>
+<span class="absolute right-0 top-1/2 -translate-y-1/2 rotate-90 origin-center font-label-sm text-[10px] text-on-surface-variant font-bold translate-x-4">POWER</span>
+<span class="absolute left-0 top-1/2 -translate-y-1/2 -rotate-90 origin-center font-label-sm text-[10px] text-on-surface-variant font-bold -translate-x-4">PRESSURE</span>
+</div>
+<div class="border-t border-white/10 pt-md flex justify-between items-center">
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase font-bold">Match Impact</span>
+<span class="font-data-lg text-secondary">7.8</span>
+</div>
+</div>
+<!-- Bowler Card 1 -->
+<div class="glass-card rounded-xl p-lg flex flex-col gap-lg bg-surface-container-low/40">
+<div class="flex justify-between items-center">
+<div class="flex gap-md items-center">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-bright ring-2 ring-white/10">
+<img alt="J. Bumrah" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDo82-L2c1CKkaI8p86Qb4HgXx162nNYhfEfRyRj8zyJlx_45kvk4hemFSpAC2ywXHMznFBgovUCJtLDGd6RbJTWl-0vMRMtF05YCnvY8fRQcd4hZUS3B8uZxQDggVD6provmAC0qpHw1mqCJxvZ6Hgd69Ds7Y98KpQ1IvDbwPmLKGfGdPBgeqMD6Mf2Roe4eJVEDr-AXbMocP6jQuEOYzEycAQYOPIonayJ1hyGsUAHlBvqCy_10b_zwbH4Zd67kp2ZNbXiOgjLw"/>
+</div>
+<div>
+<div class="font-title-md text-on-surface font-bold">J. Bumrah</div>
+<div class="font-label-sm text-[10px] text-on-surface-variant uppercase">Fast Bowler</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-data-lg text-2xl text-secondary leading-tight">3/22</div>
+<div class="font-label-sm text-[10px] text-on-surface-variant">(10.0 overs)</div>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center py-md relative">
+<svg class="w-48 h-48" viewbox="0 0 100 100">
+<polygon class="radar-grid" points="50,15 85,50 50,85 15,50"></polygon>
+<circle class="radar-grid" cx="50" cy="50" r="35"></circle>
+<circle class="radar-grid" cx="50" cy="50" r="20"></circle>
+<polygon class="radar-area" points="50,18 82,50 50,82 25,50" style="fill: rgba(173, 198, 255, 0.2); stroke: #adc6ff;"></polygon>
+</svg>
+<span class="absolute top-0 font-label-sm text-[10px] text-on-surface-variant font-bold">ECONOMY</span>
+<span class="absolute bottom-0 font-label-sm text-[10px] text-on-surface-variant font-bold">WICKETS</span>
+<span class="absolute right-0 top-1/2 -translate-y-1/2 rotate-90 origin-center font-label-sm text-[10px] text-on-surface-variant font-bold translate-x-4">SPEED</span>
+<span class="absolute left-0 top-1/2 -translate-y-1/2 -rotate-90 origin-center font-label-sm text-[10px] text-on-surface-variant font-bold -translate-x-4">CONTROL</span>
+</div>
+<div class="border-t border-white/10 pt-md flex justify-between items-center">
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase font-bold">Control %</span>
+<span class="font-data-lg text-secondary">88%</span>
+</div>
+</div>
+<!-- Batsman Card 2 -->
+<div class="glass-card rounded-xl p-lg flex flex-col gap-lg bg-surface-container-low/40">
+<div class="flex justify-between items-center">
+<div class="flex gap-md items-center">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-bright ring-2 ring-white/10">
+<img alt="R. Jadeja" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1NGIvyoOv5HB1j_38lo0c-MUHA8jgOXj9kVQmgX1GSwYU_5u4zTEZyeg2OV-0UacZNi_Vg5hdk-O51uOqcyeBYMHYIHIiVFGTsc3Uw5Egjq69IOCXuIZtL3BFWnNZ-5PXdepYidcCnvi299bEWGfAv9AoDUgYTvYiE4WlFt3g_vQWtO8eONIQ08wBNKvO_J38BzgHjonqIIaGJmN5k28Tq0mHTMPgXnEYX4HjfpXPMpEcKqZPx_rkwPrSzsHsIKEsTlMyOfLzUQ"/>
+</div>
+<div>
+<div class="font-title-md text-on-surface font-bold">R. Jadeja</div>
+<div class="font-label-sm text-[10px] text-on-surface-variant uppercase">All-rounder</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-data-lg text-2xl text-tertiary leading-tight">45*</div>
+<div class="font-label-sm text-[10px] text-on-surface-variant">(22 balls)</div>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center py-md relative">
+<svg class="w-48 h-48" viewbox="0 0 100 100">
+<polygon class="radar-grid" points="50,15 85,50 50,85 15,50"></polygon>
+<circle class="radar-grid" cx="50" cy="50" r="35"></circle>
+<circle class="radar-grid" cx="50" cy="50" r="20"></circle>
+<polygon class="radar-area" points="50,30 75,50 50,65 35,50" style="fill: rgba(255, 186, 97, 0.2); stroke: #ffba61;"></polygon>
+</svg>
+<span class="absolute top-0 font-label-sm text-[10px] text-on-surface-variant font-bold">UTILITY</span>
+<span class="absolute bottom-0 font-label-sm text-[10px] text-on-surface-variant font-bold">CLUTCH</span>
+<span class="absolute right-0 top-1/2 -translate-y-1/2 rotate-90 origin-center font-label-sm text-[10px] text-on-surface-variant font-bold translate-x-4">AGILITY</span>
+<span class="absolute left-0 top-1/2 -translate-y-1/2 -rotate-90 origin-center font-label-sm text-[10px] text-on-surface-variant font-bold -translate-x-4">PRECISION</span>
+</div>
+<div class="border-t border-white/10 pt-md flex justify-between items-center">
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase font-bold">Dot Balls Faced</span>
+<span class="font-data-lg text-secondary">4</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Detailed Stats Table -->
+<section class="mb-xl">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-lg gap-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Player Performance Index</h2>
+<p class="text-on-surface-variant text-sm mt-1">Comprehensive match statistics for all active players.</p>
+</div>
+<div class="flex gap-sm w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-md py-sm glass-card rounded-lg text-on-surface-variant hover:text-primary font-label-sm text-label-sm transition-all flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">filter_list</span> Filter
+                    </button>
+<button class="flex-1 sm:flex-none px-md py-sm glass-card rounded-lg text-on-surface-variant hover:text-primary font-label-sm text-label-sm transition-all flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">download</span> Export CSV
+                    </button>
+</div>
+</div>
+<div class="glass-card rounded-xl overflow-hidden border border-white/5">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[800px]">
+<thead>
+<tr class="bg-white/5">
+<th class="px-lg py-md font-label-sm text-[10px] text-on-surface-variant uppercase tracking-widest border-b border-white/10">Player Details</th>
+<th class="px-lg py-md font-label-sm text-[10px] text-on-surface-variant uppercase tracking-widest border-b border-white/10">Role</th>
+<th class="px-lg py-md font-label-sm text-[10px] text-on-surface-variant uppercase tracking-widest border-b border-white/10 text-right">Runs</th>
+<th class="px-lg py-md font-label-sm text-[10px] text-on-surface-variant uppercase tracking-widest border-b border-white/10 text-right">Strike Rate</th>
+<th class="px-lg py-md font-label-sm text-[10px] text-on-surface-variant uppercase tracking-widest border-b border-white/10 text-right">Wickets</th>
+<th class="px-lg py-md font-label-sm text-[10px] text-on-surface-variant uppercase tracking-widest border-b border-white/10 text-right">Economy</th>
+<th class="px-lg py-md font-label-sm text-[10px] text-on-surface-variant uppercase tracking-widest border-b border-white/10 text-center">Live Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5">
+<!-- Row 1 -->
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-9 h-9 rounded bg-surface-bright flex-shrink-0 overflow-hidden ring-1 ring-white/10">
+<img alt="Virat Kohli" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVJHMiHVglGjnCrM2-Bq6mXm5jI93b1TX27VwcqZso8Iub7Mip7szUmjirh_63TZPWcWa734t60bn-cWbH3ch175Je4jEmzMp3nWphB1IKVhOgc7iZS1ZNR2aiZcaIMTmNw74Qq7SCoABdbSPisXaQkWPOrOWJnyZVwOwtvGOjk54C5pdIZTPyWMvYoK9xF4QUUyepv4uTH7yBGwlc6lvHHk3v298qq1B419icCmXdPhxyldb-eM0ZVOCRVpn5GkvtxT-brDgiqg"/>
+</div>
+<span class="font-title-md text-sm font-bold">Virat Kohli</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-md text-sm text-on-surface-variant">Top Order</td>
+<td class="px-lg py-md font-data-lg text-sm text-right text-white">112</td>
+<td class="px-lg py-md font-data-lg text-sm text-right text-primary font-bold">119.1</td>
+<td class="px-lg py-md font-data-lg text-sm text-right text-on-surface-variant">-</td>
+<td class="px-lg py-md font-data-lg text-sm text-right text-on-surface-variant">-</td>
+<td class="px-lg py-md text-center">
+<span class="inline-flex px-3 py-1 bg-primary/10 border border-primary/20 text-primary text-[10px] font-bold rounded-full">ACTIVE</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-white/5 transition-colors bg-white/2">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-9 h-9 rounded bg-surface-bright flex-shrink-0 overflow-hidden ring-1 ring-white/10">
+<img alt="Jasprit Bumrah" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBueWe5aBZR1c--WAwvMoeAuLTfdE2rYeOCfLK7cLfkfEN9gWP0mmoPrI22dx6oBO1qvnJwjATAoO83NfnO_jVk2ZxuX7482BU5wb7BOyLbO7OZZmgyWEJgC9Pb0UgeJ2nOiO7RCMLY4QL_AvSfmHE9UKalyuHX784KCCkYmYEOnNvGu1fxzIHhxVqGqmhLij84FMIU6WKp0K1tkX5NN3xn2rCxZ2koFc9vOlvFxzun6LCGzlxJnF5PyuEBjO4T11fGfAbnEvXxVA"/>
+</div>
+<span class="font-title-md text-sm font-bold">Jasprit Bumrah</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-md text-sm text-on-surface-variant">Fast Bowler</td>
+<td class="px-lg py-md font-data-lg text-sm text-right text-on-surface-variant">0</td>
+<td class="px-lg py-md font-data-lg text-sm text-right text-on-surface-variant">-</td>
+<td class="px-lg py-md font-data-lg text-sm text-right text-secondary font-bold">3</td>
+<td class="px-lg py-md font-data-lg text-sm text-right text-secondary">2.20</td>
+<td class="px-lg py-md text-center">
+<span class="inline-flex px-3 py-1 bg-secondary/10 border border-secondary/20 text-secondary text-[10px] font-bold rounded-full">BOWLING</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-9 h-9 rounded bg-surface-bright flex-shrink-0 overflow-hidden ring-1 ring-white/10">
+<img alt="Shubman Gill" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAJYR1luAVgSwa3dG78ArIn_4lZ33tZzylfNiJf4S6hVDtaNh_RbkYIoHYYwI2tcgbAQUt33b_v5p0L4gGjkn4YhIUYCJAYLfPcdIQWGRjL5ghYoW6pCAZNJGjYtqRmlAmkOUhH5080l0QhP2hT43ggfpquqPlRJ-YpCyo23zPsO6iuWzku6IBP4P5MNGlR2qewb3A_lJFldPYLlV2tbHkHMnjnKC0EZN4dLKRnhm7Y77XtrgEcJdwJVoNs5EqlKH4yQir_Ozw0A"/>
+</div>
+<span class="font-title-md text-sm font-bold">Shubman Gill</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-md text-sm text-on-surface-variant">Opener</td>
+<td class="px-lg py-md font-data-lg text-sm text-right text-white">84</td>
+<td class="px-lg py-md font-data-lg text-sm text-right text-white">135.4</td>
+<td class="px-lg py-md font-data-lg text-sm text-right text-on-surface-variant">-</td>
+<td class="px-lg py-md font-data-lg text-sm text-right text-on-surface-variant">-</td>
+<td class="px-lg py-md text-center">
+<span class="inline-flex px-3 py-1 bg-on-surface-variant/10 border border-on-surface-variant/20 text-on-surface-variant text-[10px] font-bold rounded-full">BENCHED</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-auto bg-surface-container-lowest border-t border-white/10">
+<div class="flex flex-col md:flex-row justify-between items-center px-lg py-lg w-full max-w-[1600px] mx-auto gap-md">
+<div class="flex flex-col items-center md:items-start">
+<div class="font-title-md text-lg text-on-surface font-bold tracking-tight">Velocity Analytics</div>
+<p class="font-label-sm text-[10px] text-on-surface-variant mt-1">© 2024 Velocity Systems. Performance Data v2.4.1</p>
+</div>
+<div class="flex gap-lg">
+<a class="font-label-sm text-[11px] text-on-surface-variant hover:text-primary transition-all uppercase font-bold" href="#">Dashboard</a>
+<a class="font-label-sm text-[11px] text-on-surface-variant hover:text-primary transition-all uppercase font-bold" href="#">Archive</a>
+<a class="font-label-sm text-[11px] text-on-surface-variant hover:text-primary transition-all uppercase font-bold" href="#">Settings</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions for skill radars
+        document.querySelectorAll('.radar-area').forEach(radar => {
+            radar.addEventListener('mouseover', () => {
+                radar.style.filter = 'drop-shadow(0 0 12px rgba(75, 226, 119, 0.6))';
+                radar.style.transition = 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
+            });
+            radar.addEventListener('mouseout', () => {
+                radar.style.filter = 'none';
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Setup Hub | Velocity Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&amp;family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(23, 31, 51, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 20px rgba(75, 226, 119, 0.15);
+        }
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            overflow-x: hidden;
+        }
+        .bg-grid-pattern {
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.03) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#171f33",
+                        "on-secondary-fixed": "#001a42",
+                        "surface-container-lowest": "#060e20",
+                        "primary-fixed-dim": "#4ae176",
+                        "on-secondary": "#002e6a",
+                        "on-secondary-fixed-variant": "#004395",
+                        "background": "#0b1326",
+                        "surface-bright": "#31394d",
+                        "secondary-fixed": "#d8e2ff",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#005321",
+                        "on-primary": "#003915",
+                        "primary": "#4be277",
+                        "on-secondary-container": "#e6ecff",
+                        "on-tertiary": "#472a00",
+                        "on-surface-variant": "#bccbb9",
+                        "surface-container-high": "#222a3d",
+                        "surface-container-highest": "#2d3449",
+                        "surface-variant": "#2d3449",
+                        "secondary-container": "#0566d9",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "tertiary-fixed": "#ffddb8",
+                        "outline": "#869585",
+                        "tertiary-container": "#ef9900",
+                        "tertiary": "#ffba61",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface-dim": "#0b1326",
+                        "inverse-surface": "#dae2fd",
+                        "on-background": "#dae2fd",
+                        "primary-container": "#22c55e",
+                        "primary-fixed": "#6bff8f",
+                        "on-primary-fixed": "#002109",
+                        "surface-container-low": "#131b2e",
+                        "inverse-on-surface": "#283044",
+                        "on-tertiary-container": "#5c3800",
+                        "secondary": "#adc6ff",
+                        "inverse-primary": "#006e2f",
+                        "on-surface": "#dae2fd",
+                        "on-error": "#690005",
+                        "on-primary-container": "#004b1e",
+                        "surface": "#0b1326",
+                        "outline-variant": "#3d4a3d",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#4ae176"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "sm": "8px",
+                        "margin-safe": "32px",
+                        "xl": "40px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "data-lg": ["JetBrains Mono"],
+                        "title-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-sm": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                        "title-md": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full bg-surface/60 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(75,226,119,0.05)] z-50"><div class="flex justify-between items-center px-lg py-md w-full max-w-[1600px] mx-auto">
+<div class="flex items-center gap-md">
+<span class="font-headline-lg text-headline-lg font-extrabold text-primary">Velocity Analytics</span>
+</div>
+<nav class="hidden md:flex gap-lg">
+<a class="font-headline-lg text-headline-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="font-headline-lg text-headline-lg text-primary border-b-2 border-primary pb-1 transition-colors" href="#">Settings</a>
+<a class="font-headline-lg text-headline-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Archive</a>
+</nav>
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">person</span>
+</div>
+</div>
+</div></header>
+<main class="flex-grow pt-24 pb-12 px-md md:px-lg relative overflow-hidden"><div class="absolute inset-0 bg-grid-pattern pointer-events-none"></div>
+<div class="max-w-[1600px] mx-auto relative z-10 flex flex-col md:flex-row gap-xl min-h-[calc(100vh-160px)]">
+<!-- SideNavBar Section -->
+<aside class="w-full md:w-64 flex-shrink-0">
+<div class="bg-surface-container/60 backdrop-blur-xl border border-white/10 rounded-xl overflow-hidden shadow-md">
+<div class="p-lg border-b border-white/10">
+<h2 class="font-title-md text-title-md text-primary">Cricket Hub</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Velocity Analytics</p>
+</div>
+<nav class="flex flex-col py-md">
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-white/5 transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-title-md">Summary</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-primary font-bold border-r-4 border-primary bg-primary/5 transition-all" href="#">
+<span class="material-symbols-outlined">key</span>
+<span class="font-title-md">API Configuration</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-white/5 transition-all" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-title-md">Players</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-white/5 transition-all" href="#">
+<span class="material-symbols-outlined">compare_arrows</span>
+<span class="font-title-md">Comparative</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- Settings Content -->
+<section class="flex-grow">
+<div class="glass-card p-xl rounded-xl border border-white/10">
+<div class="mb-xl">
+<h1 class="font-display-lg text-display-lg text-on-surface mb-sm">API Configuration</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage your AI integration keys to power real-time cricket analytics and predictive modeling.</p>
+</div>
+<div class="space-y-xl max-w-2xl">
+<!-- API Key Input -->
+<div class="space-y-md">
+<div class="flex justify-between items-end">
+<label class="font-title-md text-title-md text-on-surface">Gemini API Key</label>
+<span class="font-label-sm text-label-sm text-primary flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                            Key Saved
+                        </span>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-white/10 rounded-lg py-md px-md text-on-surface focus:border-primary outline-none transition-all font-data-lg text-data-lg" placeholder="Enter your Gemini Key..." type="password" value="********************************"/>
+<button class="absolute right-md top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+<div class="flex gap-md">
+<button class="bg-primary text-on-primary-fixed font-bold py-md px-lg rounded-lg hover:scale-[1.02] active:scale-95 transition-all shadow-[0_0_20px_rgba(75,226,119,0.1)]">
+                            VERIFY KEY
+                        </button>
+<button class="bg-surface-container-highest text-on-surface font-bold py-md px-lg rounded-lg hover:bg-surface-bright transition-all">
+                            UPDATE KEY
+                        </button>
+</div>
+</div>
+<!-- Instructions -->
+<div class="p-lg bg-primary/5 border border-primary/20 rounded-xl">
+<div class="flex gap-md">
+<span class="material-symbols-outlined text-primary">help</span>
+<div class="space-y-sm">
+<h4 class="font-title-md text-title-md text-primary">How to obtain a key?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                                1. Visit the <a class="text-primary underline" href="#">Google AI Studio</a> dashboard.<br/>
+                                2. Click on "Get API key" in the sidebar.<br/>
+                                3. Create a new API key in a new project or use an existing one.<br/>
+                                4. Copy and paste the key into the field above.
+                            </p>
+</div>
+</div>
+</div>
+<!-- Security Note -->
+<div class="flex items-start gap-md p-md bg-surface-container-high/50 rounded-lg">
+<span class="material-symbols-outlined text-on-surface-variant">lock</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">
+                        Your API key is stored locally in your browser's secure storage. Velocity Analytics never transmits your keys to our servers.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+</div></main>
+<!-- BYOK Settings Modal -->
+<!-- Footer -->
+<footer class="w-full mt-auto bg-surface-container-lowest border-t border-white/10 shadow-none z-10">
+<div class="flex flex-col md:flex-row justify-between items-center px-lg py-lg w-full max-w-[1600px] mx-auto gap-md">
+<div class="flex flex-col md:flex-row items-center gap-lg">
+<span class="font-title-md text-title-md text-on-surface font-bold">Velocity Analytics</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">© 2024 Velocity Analytics. Data sourced from Cricbuzz.</span>
+</div>
+<div class="flex gap-lg">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-all" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-all" href="#">Support</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-all" href="#">Privacy</a>
+</div>
+</div>
+</footer>
+<script>
+        function toggleSettings() {
+            const modal = document.getElementById('settings-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        // Particle background movement effect
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            document.body.style.setProperty('--mouse-x', x);
+            document.body.style.setProperty('--mouse-y', y);
+        });
+    </script>
+</body></html>

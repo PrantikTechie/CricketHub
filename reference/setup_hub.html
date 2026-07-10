@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Setup Hub | Velocity Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&amp;family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(23, 31, 51, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 20px rgba(75, 226, 119, 0.15);
+        }
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            overflow-x: hidden;
+        }
+        .bg-grid-pattern {
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.03) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#171f33",
+                        "on-secondary-fixed": "#001a42",
+                        "surface-container-lowest": "#060e20",
+                        "primary-fixed-dim": "#4ae176",
+                        "on-secondary": "#002e6a",
+                        "on-secondary-fixed-variant": "#004395",
+                        "background": "#0b1326",
+                        "surface-bright": "#31394d",
+                        "secondary-fixed": "#d8e2ff",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#005321",
+                        "on-primary": "#003915",
+                        "primary": "#4be277",
+                        "on-secondary-container": "#e6ecff",
+                        "on-tertiary": "#472a00",
+                        "on-surface-variant": "#bccbb9",
+                        "surface-container-high": "#222a3d",
+                        "surface-container-highest": "#2d3449",
+                        "surface-variant": "#2d3449",
+                        "secondary-container": "#0566d9",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "tertiary-fixed": "#ffddb8",
+                        "outline": "#869585",
+                        "tertiary-container": "#ef9900",
+                        "tertiary": "#ffba61",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface-dim": "#0b1326",
+                        "inverse-surface": "#dae2fd",
+                        "on-background": "#dae2fd",
+                        "primary-container": "#22c55e",
+                        "primary-fixed": "#6bff8f",
+                        "on-primary-fixed": "#002109",
+                        "surface-container-low": "#131b2e",
+                        "inverse-on-surface": "#283044",
+                        "on-tertiary-container": "#5c3800",
+                        "secondary": "#adc6ff",
+                        "inverse-primary": "#006e2f",
+                        "on-surface": "#dae2fd",
+                        "on-error": "#690005",
+                        "on-primary-container": "#004b1e",
+                        "surface": "#0b1326",
+                        "outline-variant": "#3d4a3d",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#4ae176"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "sm": "8px",
+                        "margin-safe": "32px",
+                        "xl": "40px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "data-lg": ["JetBrains Mono"],
+                        "title-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-sm": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                        "title-md": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full bg-surface/60 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(75,226,119,0.05)] z-50">
+<div class="flex justify-between items-center px-lg py-md w-full max-w-[1600px] mx-auto">
+<div class="flex items-center gap-md">
+<span class="font-headline-lg text-headline-lg font-extrabold text-primary">Velocity Analytics</span>
+</div>
+<nav class="hidden md:flex gap-lg">
+<a class="font-headline-lg text-headline-lg text-primary border-b-2 border-primary pb-1 transition-colors" href="#">Dashboard</a>
+<a class="font-headline-lg text-headline-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Archive</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-primary transition-colors active:scale-95 duration-200" onclick="toggleSettings()">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow pt-24 pb-12 px-md md:px-lg relative overflow-hidden">
+<!-- Background Animation Effect -->
+
+<div class="absolute inset-0 bg-grid-pattern pointer-events-none"></div>
+<div class="max-w-[1200px] mx-auto relative z-10">
+<!-- Hero Section -->
+<section class="flex flex-col items-center text-center mb-xl">
+<h1 class="font-display-lg text-display-lg mb-md text-on-surface">
+                    Master the <span class="text-primary">Velocity</span> of the Game
+                </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mb-xl">
+                    High-performance cricket intelligence at your fingertips. Input a match URL or upload scoreboard visuals to unlock professional-grade player insights and predictive analytics.
+                </p>
+<!-- Main Analysis Hub Bento -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg w-full">
+<!-- Left: URL Input Card -->
+<div class="lg:col-span-7 glass-card p-lg rounded-xl flex flex-col gap-md text-left">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="link">link</span>
+<h2 class="font-title-md text-title-md">Live Scoreboard Integration</h2>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-b border-white/20 focus:border-primary outline-none py-md px-md text-on-surface transition-all font-body-md placeholder:text-on-surface-variant/40" placeholder="Paste Cricbuzz Scoreboard URL here..." type="text"/>
+<div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary transition-all duration-300 focus-within:w-full"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest opacity-60">Example: cricbuzz.com/live-cricket-scorecard/...</p>
+<div class="mt-auto pt-lg">
+<button class="w-full bg-primary text-on-primary-fixed font-bold py-md px-lg rounded-lg flex items-center justify-center gap-sm hover:scale-[1.02] active:scale-95 transition-all shadow-[0_0_30px_rgba(75,226,119,0.2)]">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                                ANALYZE MATCH
+                            </button>
+</div>
+</div>
+<!-- Right: Upload Zone -->
+<div class="lg:col-span-5 glass-card p-lg rounded-xl flex flex-col items-center justify-center text-center border-dashed border-2 border-white/10 hover:border-primary/50 transition-colors group cursor-pointer relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-primary text-5xl mb-md group-hover:scale-110 transition-transform" data-icon="cloud_upload">cloud_upload</span>
+<h3 class="font-title-md text-title-md mb-xs">Visual Capture</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Drag and drop match screenshots or browse local storage</p>
+<div class="mt-md flex gap-sm">
+<span class="px-sm py-xs bg-surface-container-high rounded-full font-label-sm text-label-sm text-on-surface-variant border border-white/10">JPG</span>
+<span class="px-sm py-xs bg-surface-container-high rounded-full font-label-sm text-label-sm text-on-surface-variant border border-white/10">PNG</span>
+</div>
+<input class="absolute inset-0 opacity-0 cursor-pointer" type="file"/>
+</div>
+</div>
+</section>
+<!-- Bottom Stats / Recent Section -->
+<section class="mt-xl">
+<div class="flex justify-between items-end mb-md">
+<h3 class="font-title-md text-title-md border-l-4 border-primary pl-md">Recent Deployments</h3>
+<a class="font-label-sm text-label-sm text-primary hover:underline" href="#">VIEW ALL ARCHIVE</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Stat Card 1 -->
+<div class="glass-card p-md rounded-xl flex items-center gap-md border border-white/5 hover:border-white/20 transition-all cursor-pointer">
+<div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A stylized digital representation of a cricket ball glowing with green neon energy trails, centered in a dark high-tech environment with data streams flowing in the background. The aesthetic is clean, professional, and sports-oriented, using deep blues and vibrant greens." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKO6DUKileNlbqcBEVBOZisdKeApMEsTTOLs5RZTJV7YO9dUHEVPxmPZl2H2ZSNNfdsr3yBbwEXNW9j8sbuzyZhHl08hJ3JF_KffJqSaSMoOU4aTpnZMV2E_JTBcuTOmyRyaOe7pdr5y3tTIml3o959Qfc-lfzBIcs938OowMF1-QHCHAFk0RCHyGgIQGyZKuL7orGb9wdVKsdIlAVTfQXpeflvsyZl-XAqtJdErWQShmXpRDEtlSd0ArG3tIrbuAryLvyLFy7Pg"/>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-primary">IND vs AUS</div>
+<div class="font-title-md text-title-md">T20 World Cup</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant opacity-60">24 Oct, 2024</div>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="glass-card p-md rounded-xl flex items-center gap-md border border-white/5 hover:border-white/20 transition-all cursor-pointer">
+<div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A futuristic UI element showing a cricket stadium silhouette from an aerial view, illuminated with glowing blue and green data points. The lighting is low-key with high-contrast neon accents, creating a professional command center atmosphere. Dark sleek textures dominate the frame." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqVlYR8pNheFy6xTmC8BSAGpU9-3wRWJt2Y18Io0ysdMG3GoSZE53U84Vvr1vMU9s0ZnysSYzNLbjkSnKInP8s4f5RFIRQxdBoS5TVRLQL_bHsHbhj1OWqgrbTqHK5S6_ZEyLFG85UltmgXaPRj7vHGTrh73CEbLp4yXUHDVFDueL1AMbqxJ3zn6A_zsJuKwm6ky6VyqLkgkxZGTntmmS82llLB3rCA0_CyrHG1v7ykd9kICiexonLqFBdco-PXMtodfmBY4tNOg"/>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-primary">ENG vs SA</div>
+<div class="font-title-md text-title-md">Champions Trophy</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant opacity-60">12 Nov, 2024</div>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="glass-card p-md rounded-xl flex items-center gap-md border border-white/5 hover:border-white/20 transition-all cursor-pointer">
+<div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close up of a digital cricketer profile screen featuring a wireframe silhouette against a deep charcoal background. Vibrant green analytics bars and stadium blue text overlays create a technical, elite sports data visualization feel. Sharp, clean lines and glassmorphism transparency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPZv9a6Tcy1gvOHOhBeRh1AL6JJ-BzbyXVI72K-2p3C2tjN3B5cIqmSx6vs-sGPnseW5dzJjyeuIrRkXXhrZEm3hOEw9sdI_nJDbC7bFRbCcYYEUsSTuToM3nBjHNfsx8V684VVx5YnCrmmmO1Ea2DhY0nmedMuwfJS8WUnj9Gz-ryyoEHSALgtHeUN3XXIB1bwZq93zLzEGcu7HIQ3JWnz3FF9Sc1AKzCPr0Rtiovos9APrW6gvOGi5xbH4jkhTC7Ng0fSURwjQ"/>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-primary">IPL Final</div>
+<div class="font-title-md text-title-md">MI vs CSK</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant opacity-60">15 May, 2024</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BYOK Settings Modal -->
+<div class="fixed inset-0 z-[100] hidden flex items-center justify-center px-md" id="settings-modal">
+<div class="absolute inset-0 bg-background/80 backdrop-blur-sm" onclick="toggleSettings()"></div>
+<div class="glass-card w-full max-w-md p-lg rounded-xl relative animate-in fade-in zoom-in duration-300">
+<div class="flex justify-between items-start mb-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Settings</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Velocity AI Configuration</p>
+</div>
+<button class="text-on-surface-variant hover:text-white transition-colors" onclick="toggleSettings()">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="space-y-lg">
+<div class="space-y-sm">
+<label class="font-title-md text-title-md block">Gemini API Key</label>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-md">Your API key is stored locally to power match analysis. Never shared with external servers.</p>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-white/10 rounded-lg py-md px-md text-on-surface focus:border-primary outline-none transition-all font-data-lg text-data-lg" placeholder="Enter your Gemini Key..." type="password"/>
+<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 text-on-surface-variant cursor-pointer hover:text-primary" data-icon="visibility">visibility</span>
+</div>
+</div>
+<div class="flex flex-col gap-sm">
+<button class="w-full bg-primary text-on-primary-fixed font-bold py-md px-lg rounded-lg hover:scale-[1.02] transition-all">
+                        SAVE CONFIGURATION
+                    </button>
+<button class="w-full bg-surface-container-highest text-on-surface font-bold py-md px-lg rounded-lg hover:bg-surface-bright transition-all" onclick="toggleSettings()">
+                        CANCEL
+                    </button>
+</div>
+<div class="pt-md border-t border-white/10">
+<div class="flex items-center gap-md p-md bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="info">info</span>
+<p class="font-label-sm text-label-sm text-primary">Need a key? Visit Google AI Studio to generate a free API key.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full mt-auto bg-surface-container-lowest border-t border-white/10 shadow-none z-10">
+<div class="flex flex-col md:flex-row justify-between items-center px-lg py-lg w-full max-w-[1600px] mx-auto gap-md">
+<div class="flex flex-col md:flex-row items-center gap-lg">
+<span class="font-title-md text-title-md text-on-surface font-bold">Velocity Analytics</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">© 2024 Velocity Analytics. Data sourced from Cricbuzz.</span>
+</div>
+<div class="flex gap-lg">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-all" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-all" href="#">Support</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-all" href="#">Privacy</a>
+</div>
+</div>
+</footer>
+<script>
+        function toggleSettings() {
+            const modal = document.getElementById('settings-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        // Particle background movement effect
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            document.body.style.setProperty('--mouse-x', x);
+            document.body.style.setProperty('--mouse-y', y);
+        });
+    </script>
+</body></html>
